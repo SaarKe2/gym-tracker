@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gym Tracker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️</text></svg>" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">🏋️</span>
+        <span class="brand-name">Gym Tracker</span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" data-view="dashboard" role="tab" aria-selected="true">Dashboard</button>
+        <button class="tab" data-view="log" role="tab" aria-selected="false">Log Workout</button>
+        <button class="tab" data-view="nutrition" role="tab" aria-selected="false">Nutrition</button>
+        <button class="tab" data-view="history" role="tab" aria-selected="false">History</button>
+        <button class="tab" data-view="progress" role="tab" aria-selected="false">Progress</button>
+        <button class="tab" data-view="photos" role="tab" aria-selected="false">Photos</button>
+        <button class="tab" data-view="assistant" role="tab" aria-selected="false">Assistant</button>
+      </nav>
+      <div class="unit-toggle" role="group" aria-label="Weight unit">
+        <button class="unit-btn" data-unit="lb">lb</button>
+        <button class="unit-btn" data-unit="kg">kg</button>
+      </div>
+    </header>
+
+    <main id="view-root" class="view-root"></main>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
