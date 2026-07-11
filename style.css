@@ -259,7 +259,7 @@ input[type="number"],
 textarea,
 select {
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   padding: 9px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -757,7 +757,49 @@ textarea { resize: vertical; min-height: 60px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 640px) {
+  .app { padding: 0 14px 48px; }
+
   .form-row { grid-template-columns: 1fr; }
-  .topbar { flex-direction: column; align-items: stretch; }
+
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 0 10px;
+  }
   .brand { justify-content: center; margin-right: 0; }
+
+  /* Scroll instead of squish — 7 tabs won't fit flex:1 on a phone width */
+  .tabs {
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+  }
+
+  .unit-toggle { align-self: center; }
+
+  /* Bigger tap targets */
+  .btn, .unit-btn, .tab {
+    min-height: 40px;
+  }
+  .btn-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .set-row {
+    grid-template-columns: 28px 1fr 1fr 40px;
+  }
+
+  .card { padding: 16px; }
+
+  .chat-log { max-height: 55dvh; }
+
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
 }
